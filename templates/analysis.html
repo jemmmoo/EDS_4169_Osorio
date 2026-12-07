@@ -1,0 +1,208 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dataset Explorer | BIO-03{% endblock %}
+
+{% block extra_css %}
+<style>
+    .explorer-header h2 {
+        color: #164e63;
+        font-weight: 700;
+    }
+
+    .explorer-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 25px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .info-card {
+        background: #e0f2fe;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+
+    .table-responsive {
+        max-height: 600px;
+        overflow: auto;
+    }
+
+    .table thead th {
+        background: #164e63;
+        color: white;
+        position: sticky;
+        top: 0;
+        white-space: nowrap;
+        z-index: 1;
+    }
+
+    .table td {
+        white-space: nowrap;
+        font-size: 13px;
+    }
+
+    .search-box {
+        max-width: 400px;
+    }
+
+    .record-count {
+        color: #64748b;
+        font-size: 14px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="explorer-header">
+    <h2>Dataset Explorer</h2>
+    <p class="text-secondary">
+        Explore the processed experimental temperature records
+        used in the BIO-03 research analysis.
+    </p>
+</div>
+
+<!-- DATASET INFORMATION -->
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <div class="info-card">
+            <h6 class="text-secondary">Total Dataset Records</h6>
+            <h3 class="fw-bold text-dark">
+                {{ "{:,}".format(total_records) }}
+            </h3>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="info-card">
+            <h6 class="text-secondary">Records Displayed</h6>
+            <h3 class="fw-bold text-dark">
+                {{ records|length }}
+            </h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- DATA TABLE -->
+
+<section class="explorer-card">
+
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h4 class="fw-bold mb-1">Experimental Records</h4>
+            <p class="record-count mb-0">
+                Showing the first 100 records from the processed dataset.
+            </p>
+        </div>
+
+        <input
+            type="text"
+            id="tableSearch"
+            class="form-control search-box"
+            placeholder="Search displayed records..."
+            aria-label="Search dataset records"
+        >
+
+    </div>
+
+    {% if records and columns %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover"
+               id="datasetTable">
+
+            <thead>
+                <tr>
+                    {% for column in columns %}
+                    <th>{{ column }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    {% for column in columns %}
+                    <td>{{ record[column] }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <p class="record-count mt-3 mb-0" id="visibleCount">
+        Displaying {{ records|length }} records.
+    </p>
+
+    {% else %}
+
+    <div class="alert alert-warning">
+        Dataset is unavailable. Please check whether
+        condition_labeled_dataset.csv exists in outputs/tables.
+    </div>
+
+    {% endif %}
+
+</section>
+
+<!-- DATA DESCRIPTION -->
+
+<section class="explorer-card">
+    <h4 class="fw-bold mb-3">About the Dataset</h4>
+
+    <p>
+        The dataset contains experimental temperature observations
+        collected from wearable and reference measurement sources.
+        Records include participant identifiers, timestamps,
+        temperature readings, and prediction measurements.
+    </p>
+
+    <p class="mb-0 text-secondary">
+        The table displays only the first 100 records for browser
+        performance. The total record count represents the complete
+        processed dataset.
+    </p>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const searchInput = document.getElementById("tableSearch");
+    const table = document.getElementById("datasetTable");
+    const visibleCount = document.getElementById("visibleCount");
+
+    if (searchInput && table) {
+        searchInput.addEventListener("input", function () {
+            const searchValue = this.value.toLowerCase();
+            const rows = table.querySelectorAll("tbody tr");
+
+            let visibleRows = 0;
+
+            rows.forEach(function (row) {
+                const rowText = row.textContent.toLowerCase();
+                const matches = rowText.includes(searchValue);
+
+                row.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleRows++;
+                }
+            });
+
+            visibleCount.textContent =
+                "Displaying " + visibleRows + " matching records.";
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | BIO-03 Thermal Calibration{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        background: linear-gradient(135deg, #164e63, #0e7490);
+        color: white;
+        padding: 65px 45px;
+        border-radius: 18px;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .hero p {
+        max-width: 750px;
+        margin: 0 auto 28px;
+        line-height: 1.8;
+        color: #e0f2fe;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        height: 100%;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-icon {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Wearable Thermal Calibration</h1>
+
+    <p>
+        An engineering data analytics application focused on comparing
+        wearable temperature measurements with synchronized reference
+        readings through data processing, statistical analysis,
+        visualization, and prediction error evaluation.
+    </p>
+
+    <a href="{{ url_for('register') }}"
+       class="btn btn-light btn-lg me-2">
+        Get Started
+    </a>
+
+    <a href="{{ url_for('login') }}"
+       class="btn btn-outline-light btn-lg">
+        Login
+    </a>
+</section>
+
+<section class="mt-5">
+    <div class="text-center mb-4">
+        <h2>Research Application Features</h2>
+        <p class="text-secondary">
+            Explore the major components of the BIO-03 research system.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h5>Statistical Analysis</h5>
+                <p class="text-secondary">
+                    Examine descriptive statistics, distributions,
+                    outliers, correlations, and group comparisons.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h5>Data Visualization</h5>
+                <p class="text-secondary">
+                    View static graphs that present temperature
+                    distributions and prediction error comparisons.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🎞️</div>
+                <h5>Data Animations</h5>
+                <p class="text-secondary">
+                    Explore animated temperature readings and
+                    prediction errors across experimental observations.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="main-card mt-5">
+    <h4>About the Research</h4>
+
+    <p class="text-secondary mb-0">
+        This project evaluates the relationship between wearable
+        temperature measurements and reference temperature readings.
+        The application organizes experimental observations and
+        presents statistical evidence to support technical analysis.
+        Results are intended for research evaluation and are not
+        designed for medical diagnosis.
+    </p>
+</section>
+
+{% endblock %}

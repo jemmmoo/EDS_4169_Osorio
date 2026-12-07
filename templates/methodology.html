@@ -1,0 +1,222 @@
+
+{% extends "base.html" %}
+
+{% block title %}Methodology | BIO-03{% endblock %}
+
+{% block extra_css %}
+<style>
+    .method-header h2 {
+        color: #164e63;
+        font-weight: 700;
+    }
+
+    .method-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        border-left: 4px solid #0e7490;
+    }
+
+    .method-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        background: #e0f2fe;
+        color: #164e63;
+        font-weight: bold;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+
+    .method-card h5 {
+        display: flex;
+        align-items: center;
+        color: #164e63;
+        font-weight: 700;
+    }
+
+    .method-card p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+
+    .note-card {
+        background: #e0f2fe;
+        border-radius: 12px;
+        padding: 25px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="method-header mb-4">
+    <h2>Research Methodology</h2>
+    <p class="text-secondary">
+        Data processing and analytical methods used in the
+        BIO-03 Wearable Thermal Calibration project.
+    </p>
+</div>
+
+<!-- RESEARCH OVERVIEW -->
+
+<section class="method-card">
+    <h5>Research Overview</h5>
+
+    <p>
+        This study evaluates wearable temperature measurements
+        against synchronized reference readings. The application
+        processes experimental observations and examines measurement
+        differences through descriptive statistics, correlation,
+        group comparisons, and prediction error metrics.
+    </p>
+</section>
+
+<!-- PIPELINE -->
+
+<h4 class="fw-bold mb-3" style="color:#164e63;">
+    Data Processing Pipeline
+</h4>
+
+<div class="method-card">
+    <h5><span class="method-number">1</span> Data Loading</h5>
+
+    <p class="mb-0">
+        The dataset and participant timing metadata are loaded
+        from Excel workbooks using Python and Pandas.
+    </p>
+</div>
+
+<div class="method-card">
+    <h5><span class="method-number">2</span> Data Standardization</h5>
+
+    <p class="mb-0">
+        Column names and data formats are standardized.
+        Timestamp values are converted into consistent datetime
+        representations to support further processing.
+    </p>
+</div>
+
+<div class="method-card">
+    <h5><span class="method-number">3</span> Condition Labeling</h5>
+
+    <p class="mb-0">
+        Experimental timing metadata is used to assign temperature
+        conditions and activity phases to corresponding observations.
+        Records outside the defined experimental intervals remain
+        unmatched rather than receiving an unsupported label.
+    </p>
+</div>
+
+<div class="method-card">
+    <h5><span class="method-number">4</span> Data Cleaning</h5>
+
+    <p class="mb-0">
+        The dataset is inspected for missing values, duplicate
+        observations, and invalid records. Data quality summaries
+        are generated to document the cleaning process.
+    </p>
+</div>
+
+<div class="method-card">
+    <h5><span class="method-number">5</span> Statistical Analysis</h5>
+
+    <p>
+        The matched observations are evaluated using:
+    </p>
+
+    <ul class="text-secondary">
+        <li>Count, mean, median, standard deviation, and variance</li>
+        <li>Range, interquartile range, and skewness</li>
+        <li>Outlier assessment using the 1.5 × IQR rule</li>
+        <li>Pearson correlation analysis</li>
+        <li>Temperature-condition and activity-phase comparisons</li>
+    </ul>
+</div>
+
+<div class="method-card">
+    <h5><span class="method-number">6</span> Prediction Error Evaluation</h5>
+
+    <p class="mb-0">
+        Mean Absolute Error (MAE), Root Mean Squared Error (RMSE),
+        bias, and correlation are calculated to compare the
+        prediction measurements with the reference readings.
+    </p>
+</div>
+
+<div class="method-card">
+    <h5><span class="method-number">7</span> Visualization and Presentation</h5>
+
+    <p class="mb-0">
+        Statistical results are presented through static graphs,
+        interactive data animations, summary tables, and the
+        research dashboard.
+    </p>
+</div>
+
+<!-- STATISTICAL METHODS -->
+
+<h4 class="fw-bold mt-4 mb-3" style="color:#164e63;">
+    Statistical Measures
+</h4>
+
+<div class="method-card">
+    <h5>Descriptive Statistics</h5>
+    <p>
+        Mean and median describe central tendency, while standard
+        deviation and variance describe data variability. Sample
+        standard deviation and variance are calculated using ddof = 1.
+    </p>
+</div>
+
+<div class="method-card">
+    <h5>Outlier Assessment</h5>
+    <p>
+        Observations below Q1 − 1.5(IQR) or above Q3 + 1.5(IQR)
+        are flagged for review. Flagged observations are not
+        automatically removed from the analysis.
+    </p>
+</div>
+
+<div class="method-card">
+    <h5>Correlation Analysis</h5>
+    <p>
+        Pearson correlation measures the direction and strength
+        of linear relationships between numerical variables.
+        Correlation does not establish causation or prove
+        measurement agreement.
+    </p>
+</div>
+
+<div class="method-card">
+    <h5>Prediction Error Metrics</h5>
+    <p>
+        MAE measures the average absolute prediction error.
+        RMSE gives greater weight to larger errors, while bias
+        indicates the average signed difference between
+        prediction and reference measurements.
+    </p>
+</div>
+
+<!-- LIMITATIONS -->
+
+<div class="note-card mt-4">
+    <h5 class="fw-bold" style="color:#164e63;">
+        Research Limitations and Ethical Considerations
+    </h5>
+
+    <p class="text-secondary mb-0">
+        The findings are limited by the available participants,
+        experimental conditions, measurement coverage, and
+        repeated observations. Correlation and prediction error
+        metrics should be interpreted within these limitations.
+        The application is intended for engineering research
+        and measurement evaluation, not medical diagnosis.
+    </p>
+</div>
+
+{% endblock %}

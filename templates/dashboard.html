@@ -1,0 +1,323 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | BIO-03{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h2 {
+        color: #164e63;
+        font-weight: 700;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        border-left: 4px solid #0e7490;
+    }
+
+    .stat-card h6 {
+        color: #64748b;
+        font-size: 13px;
+        text-transform: uppercase;
+    }
+
+    .stat-card h3 {
+        font-weight: 700;
+        color: #164e63;
+        margin-top: 10px;
+    }
+
+    .section-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-top: 25px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+        color: #164e63;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .graph-image {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .animation-frame {
+        width: 100%;
+        height: 520px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .table-responsive {
+        max-height: 450px;
+    }
+
+    .table thead th {
+        background: #164e63;
+        color: white;
+        white-space: nowrap;
+    }
+
+    .empty-message {
+        color: #64748b;
+        padding: 20px;
+        text-align: center;
+        background: #f8fafc;
+        border-radius: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <h2>Research Dashboard</h2>
+    <p class="text-secondary">
+        Welcome, {{ current_user.username }}.
+        Explore the results of the BIO-03 wearable thermal calibration study.
+    </p>
+</div>
+
+<!-- DATASET SUMMARY -->
+
+<div class="row g-3">
+
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+            <h6>Total Records</h6>
+            <h3>{{ "{:,}".format(summary.total_records) }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+            <h6>Matched Records</h6>
+            <h3>{{ "{:,}".format(summary.matched_records) }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+            <h6>Unmatched Records</h6>
+            <h3>{{ "{:,}".format(summary.unmatched_records) }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+            <h6>Participants</h6>
+            <h3>{{ summary.participants }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- DESCRIPTIVE STATISTICS -->
+
+<section class="section-card">
+    <h4 class="section-title">Descriptive Statistics</h4>
+
+    {% if statistics %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    {% for column in statistics[0].keys() %}
+                    <th>{{ column.replace("_", " ").title() }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in statistics %}
+                <tr>
+                    {% for value in record.values() %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-message">
+        Statistical report is not available yet.
+    </div>
+    {% endif %}
+</section>
+
+<!-- CLEANING SUMMARY -->
+
+<section class="section-card">
+    <h4 class="section-title">Data Cleaning Summary</h4>
+
+    {% if cleaning_summary %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    {% for column in cleaning_summary[0].keys() %}
+                    <th>{{ column.replace("_", " ").title() }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in cleaning_summary %}
+                <tr>
+                    {% for value in record.values() %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-message">
+        Cleaning summary is not available yet.
+    </div>
+    {% endif %}
+</section>
+
+<!-- TEMPERATURE CONDITION SUMMARY -->
+
+<section class="section-card">
+    <h4 class="section-title">Temperature Condition Results</h4>
+
+    {% if condition_summary %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    {% for column in condition_summary[0].keys() %}
+                    <th>{{ column.replace("_", " ").title() }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in condition_summary %}
+                <tr>
+                    {% for value in record.values() %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-message">
+        Temperature condition report is not available yet.
+    </div>
+    {% endif %}
+</section>
+
+<!-- STATIC GRAPHS -->
+
+<section class="section-card">
+    <h4 class="section-title">Data Visualizations</h4>
+
+    {% if graphs %}
+    <div class="row g-4">
+
+        {% for graph in graphs %}
+        <div class="col-lg-6">
+            <div class="border rounded p-3 h-100">
+                <h6 class="fw-bold mb-3">
+                    {{ graph.replace(".png", "").replace("_", " ").replace("01 ", "").replace("02 ", "").replace("03 ", "").replace("04 ", "").replace("05 ", "").title() }}
+                </h6>
+
+                <img
+                    src="{{ url_for('serve_graph', filename=graph) }}"
+                    class="graph-image"
+                    alt="{{ graph }}"
+                    loading="lazy"
+                >
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+    {% else %}
+    <div class="empty-message">
+        No graph files were found. Run the visualization module first.
+    </div>
+    {% endif %}
+</section>
+
+<!-- DATA ANIMATIONS -->
+
+<section class="section-card">
+    <h4 class="section-title">Interactive Data Animations</h4>
+
+    <p class="text-secondary">
+        Use the Play, Pause, and slider controls inside each animation
+        to explore changes across the experimental observations.
+    </p>
+
+    {% if animations %}
+
+        {% for animation in animations %}
+        <div class="mt-4">
+            <h5 class="fw-bold">
+                {{ animation.replace(".html", "").replace("_", " ").replace("01 ", "").replace("02 ", "").title() }}
+            </h5>
+
+            <iframe
+                src="{{ url_for('serve_animation', filename=animation) }}"
+                class="animation-frame"
+                title="{{ animation }}"
+                loading="lazy">
+            </iframe>
+        </div>
+        {% endfor %}
+
+    {% else %}
+    <div class="empty-message">
+        No animation files were found. Run the animation module first.
+    </div>
+    {% endif %}
+</section>
+
+<!-- RESEARCH INTERPRETATION -->
+
+<section class="section-card">
+    <h4 class="section-title">Research Overview</h4>
+
+    <p>
+        This dashboard presents the processed experimental observations
+        and statistical evaluation of wearable temperature measurements
+        against reference readings.
+    </p>
+
+    <p>
+        The analysis includes descriptive statistics, outlier assessment,
+        correlation analysis, temperature-condition comparisons,
+        visualization, and prediction error evaluation.
+    </p>
+
+    <p class="text-secondary mb-0">
+        Statistical relationships and prediction errors should be
+        interpreted within the limitations of the dataset and its
+        repeated observations. These results are not medical diagnoses.
+    </p>
+</section>
+
+{% endblock %}

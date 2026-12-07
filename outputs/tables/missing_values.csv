@@ -1,0 +1,13 @@
+column,missing_count,missing_percent
+T_CORE,21045,8.76860385660239
+time,0,0.0
+day #,0,0.0
+participant id,0,0.0
+T_es,0,0.0
+Infrared,0,0.0
+External thermister,0,0.0
+Internal thermister,0,0.0
+T_pred(2pts),0,0.0
+T_pred(3pts),0,0.0
+T_gastro,0,0.0
+T_rec,0,0.0

@@ -1,0 +1,33 @@
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Database and local secrets
+users.db
+*.db
+.env
+.env.*
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Research datasets and participant-level records
+data/
+outputs/tables/condition_labeled_dataset.csv
+outputs/tables/filtered_dataset.csv
+outputs/tables/matched_temperature_dataset.csv
+outputs/tables/unmatched_records.csv
